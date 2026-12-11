@@ -11,6 +11,14 @@ from urllib.parse import urlsplit
 
 from aiohttp import WSMsgType, web
 
+from games.beat_circuit import Match as BeatCircuit
+from games.bullseye import Match as Bullseye
+from games.meteor_hop import Match as MeteorHop
+from games.stack_shift import Match as StackShift
+from games.gem_hunt import Match as GemHunt
+from games.maze_relay import Match as MazeRelay
+from games.tile_takeover import Match as TileTakeover
+from games.trail_clash import Match as TrailClash
 from games.galaxy import Match as Galaxy
 from games.retro_pingpong import Match as Pong
 from games.signal_sprint import Match as SignalSprint
@@ -19,7 +27,11 @@ PUBLIC = Path(__file__).resolve().parent / "public"
 GAMES = {
     game["id"]: game for game in json.loads((PUBLIC / "catalog.json").read_text())
 }
-MATCHES = {"retro-pingpong": lambda players: Pong(), "galaxy": Galaxy, "signal-sprint": SignalSprint}
+MATCHES = {
+    "retro-pingpong": lambda players: Pong(), "galaxy": Galaxy, "signal-sprint": SignalSprint,
+    "meteor-hop": MeteorHop, "beat-circuit": BeatCircuit, "stack-shift": StackShift,
+    "bullseye": Bullseye, "trail-clash": TrailClash, "tile-takeover": TileTakeover, "gem-hunt": GemHunt, "maze-relay": MazeRelay,
+}
 ROOT = PUBLIC.parent
 
 
@@ -156,10 +168,12 @@ def create_app():
                     if match.phase != "playing":
                         continue
                     direction = command.get("direction")
-                    if action == "input" and type(direction) is int and direction in (-1, 0, 1):
+                    controls = GAMES[seat.room.game]["controls"]
+                    allowed = (-2, -1, 0, 1, 2) if controls == "grid" else (-1, 0, 1)
+                    if action == "input" and type(direction) is int and direction in allowed:
                         seat.direction = direction
                         seat.last_input = asyncio.get_running_loop().time()
-                    if action == "tap" and seat.room.game == "signal-sprint":
+                    if action == "tap" and controls in ("tap", "aim"):
                         match.press(seat.number - 1)
                     continue
 

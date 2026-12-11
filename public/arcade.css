@@ -265,3 +265,65 @@ details[open] > :not(summary) { animation: glide-in 235ms var(--glide) both; }
   background: #f0b1ef;
   clip-path: polygon(50% 0, 100% 0, 64% 40%, 100% 40%, 29% 100%, 40% 59%, 0 59%);
 }
+
+.controls[data-layout="grid"], .controls[data-layout="aim"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.controls[data-layout="grid"] .control, .controls[data-layout="aim"] .control {
+  min-height: clamp(65px, 15dvh, 125px);
+}
+.controls[data-layout="aim"] .tap-control { grid-column: 1 / -1; }
+
+.cover-meteor-hop {
+  background:
+    linear-gradient(#daff75, #daff75) 32% 59% / 13px 13px no-repeat,
+    linear-gradient(#ffa386, #ffa386) 67% 78% / 18px 16px no-repeat,
+    linear-gradient(#a36c75, #a36c75) center 80% / 85% 2px no-repeat,
+    #342330;
+}
+.cover-beat-circuit {
+  background:
+    linear-gradient(#e0ddff, #e0ddff) 58% center / 4px 48px no-repeat,
+    linear-gradient(#b3abf4, #b3abf4) center / 12% 38px no-repeat,
+    linear-gradient(#6f6ea4, #6f6ea4) center / 30% 38px no-repeat,
+    linear-gradient(#766fa2, #766fa2) center / 72% 2px no-repeat,
+    #252440;
+}
+.cover-stack-shift {
+  background:
+    linear-gradient(#f3b7e1, #f3b7e1) 61% 29% / 24% 11% no-repeat,
+    linear-gradient(#e5a0d8, #e5a0d8) 49% 49% / 24% 11% no-repeat,
+    linear-gradient(#b881c8, #b881c8) 47% 63% / 29% 11% no-repeat,
+    linear-gradient(#9c6ab3, #9c6ab3) 48% 77% / 35% 11% no-repeat,
+    #352441;
+}
+.cover-trail-clash, .cover-tile-takeover, .cover-gem-hunt, .cover-maze-relay {
+  background:
+    linear-gradient(90deg, #7692a236 1px, transparent 1px) center / 14px 14px,
+    linear-gradient(#7692a236 1px, transparent 1px) center / 14px 14px,
+    var(--board-ink);
+}
+.cover-trail-clash { --board-ink: #1b3740; }
+.cover-tile-takeover { --board-ink: #263c29; }
+.cover-gem-hunt { --board-ink: #382645; }
+.cover-maze-relay { --board-ink: #27344e; }
+.cover-trail-clash::after, .cover-tile-takeover::after, .cover-maze-relay::after {
+  content: ""; position: absolute; inset: 22% 25%;
+}
+.cover-trail-clash::after { border: 5px solid #7deae0; border-left: 0; border-bottom-color: #daff75; }
+.cover-tile-takeover::after {
+  background: conic-gradient(from 90deg, #daff75 0 25%, #7deae080 25% 50%, #7deae0 50% 75%, #daff7580 75%);
+}
+.cover-gem-hunt::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 39px; height: 39px;
+  transform: translate(-50%, -50%) rotate(45deg); background: #f3cb84;
+  border: solid 4px #faf2c7;
+}
+.cover-maze-relay::after {
+  background: linear-gradient(90deg, #9baee8 83%, transparent 83%) 0 20% / 100% 4px no-repeat,
+    linear-gradient(90deg, transparent 17%, #9baee8 17%) 0 50% / 100% 4px no-repeat,
+    linear-gradient(90deg, #9baee8 83%, transparent 83%) 0 80% / 100% 4px no-repeat;
+}
+.cover-bullseye {
+  background: radial-gradient(circle closest-side, #fff0c6 0 18%, #983e4a 19% 38%, #ffaf77 39% 54%, transparent 55%), #392919;
+}

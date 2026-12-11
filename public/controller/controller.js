@@ -52,17 +52,24 @@ function paint() {
   const notices = { paused: 'paused', waiting: 'waitHost', finished: 'matchFinished' };
   controllerStatus.textContent = t(liveMessage || notices[phase] || (locked ? 'locked' : 'connected'));
   const tapping = game.controls === 'tap';
-  const horizontal = game.controls === 'horizontal';
-  const labels = horizontal ? [['◀', 'left'], ['▶', 'right']] : [['▲', 'up'], ['▼', 'down']];
-  for (const [index, button] of controls.entries()) {
-    button.hidden = tapping;
-    button.disabled = !joined || phase !== 'playing';
-    button.querySelector('span').textContent = labels[index][0];
-    button.querySelector('b').textContent = t(labels[index][1]);
+  const aiming = game.controls === 'aim';
+  const grid = game.controls === 'grid';
+  const vertical = game.controls === 'vertical';
+  const labels = vertical ? { '-1': ['▲', 'up'], 1: ['▼', 'down'] }
+    : { '-2': ['▲', 'up'], '-1': ['◀', 'left'], 1: ['▶', 'right'], 2: ['▼', 'down'] };
+  $('.controls').dataset.layout = game.controls;
+  for (const button of controls) {
+    const value = Number(button.dataset.direction);
+    button.hidden = tapping || (!grid && Math.abs(value) === 2);
+    button.disabled = button.hidden || !joined || phase !== 'playing';
+    if (button.hidden) continue;
+    button.querySelector('span').textContent = labels[value][0];
+    button.querySelector('b').textContent = t(labels[value][1]);
   }
-  tap.hidden = !tapping;
-  tap.disabled = !joined || phase !== 'playing' || locked;
-  $('#control-help').textContent = t(tapping ? 'tapHelp' : 'holdHelp');
+  tap.hidden = !tapping && !aiming;
+  tap.textContent = t(game.action ?? 'tap');
+  tap.disabled = tap.hidden || !joined || phase !== 'playing' || locked;
+  $('#control-help').textContent = t(game.action ? game.rules : tapping ? 'tapHelp' : 'holdHelp');
 }
 
 function showJoin(message) {
@@ -176,9 +183,19 @@ window.addEventListener('keydown', (event) => {
   if (!joined || phase !== 'playing' || game.controls === 'tap' || event.altKey || event.ctrlKey || event.metaKey) return;
   if (!(event.target instanceof Element)) return;
   if (event.target.closest('summary, input, select, a') || event.target.closest('button:not([data-direction])')) return;
-  const [negative, positive] = game.controls === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
-  const value = event.key === negative ? -1 : event.key === positive ? 1
-    : [' ', 'Enter'].includes(event.key) ? Number(event.target.dataset.direction) : 0;
+  if (game.controls === 'aim' && event.code === 'Space' && !controls.includes(event.target)) {
+    event.preventDefault();
+    if (!event.repeat) send({ type: 'tap' });
+    return;
+  }
+  const keys = {
+    vertical: { ArrowUp: -1, ArrowDown: 1 },
+    grid: { ArrowUp: -2, ArrowDown: 2, ArrowLeft: -1, ArrowRight: 1 },
+    horizontal: { ArrowLeft: -1, ArrowRight: 1 },
+    aim: { ArrowLeft: -1, ArrowRight: 1 },
+  };
+  const value = keys[game.controls][event.key]
+    ?? ([' ', 'Enter'].includes(event.key) ? Number(event.target.dataset.direction) : 0);
   if (!value) return;
   event.preventDefault();
   if (event.repeat) return;

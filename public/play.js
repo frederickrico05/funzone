@@ -8,7 +8,11 @@ const renderer = {
   galaxy: () => import('./games/galaxy/screen.js').then(({ draw }) => draw),
   'signal-sprint': () => import('./games/signal-sprint/screen.js').then(({ draw }) => draw),
 };
-const draw = await renderer[id]();
+const sharedRenderers = {
+  lanes: () => import('./games/lanes.js').then(({ drawLanes }) => drawLanes.bind(null, id)),
+  grid: () => import('./games/grid.js').then(({ drawGrid }) => drawGrid.bind(null, id)),
+};
+const draw = await (sharedRenderers[game.renderer] ?? renderer[id])();
 const select = (selector) => document.querySelector(selector);
 const court = select('#court');
 const scores = select('#scores');
@@ -58,11 +62,15 @@ function render() {
   if (phase === 'playing') text(status, t('ready'));
   if (phase === 'waiting') text(status, t(ready ? 'allReady' : 'waitControllers'));
   if (phase === 'paused') text(status, t(ready ? 'paused' : 'pausedWaiting'));
-  if (phase === 'finished') text(status, t('win', { player: t('player', { n: winner + 1 }) }));
+  if (phase === 'finished') {
+    text(status, winner == null ? t('draw') : t('win', { player: t('player', { n: winner + 1 }) }));
+  }
 
   text(start, t(phase === 'paused' ? 'resume' : phase === 'finished' ? 'rematch' : 'startMatch'));
   const nextScore = state.score.map((n, index) => t('scoreLine', { player: t('player', { n: index + 1 }), n })).join(' ');
+  const clock = state.seconds == null ? '' : ` · ${t('secondsLeft', { n: Math.ceil(state.seconds) })}`;
   text(scores, nextScore);
+  text(select('#match-clock'), clock);
   const signalText = signal === 'roundEnd' && roundWinner != null
     ? t('scored', { player: t('player', { n: roundWinner + 1 }) })
     : t(signal ?? '');
