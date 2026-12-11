@@ -1,0 +1,8 @@
+[
+  { "id": "retro-pingpong", "title": "pong", "mode": "versus", "rules": "pongRules", "players": [2, 2], "controls": "vertical",
+    "files": ["games/retro_pingpong.py", "public/games/retro-pingpong/court.js", "public/games/retro-pingpong/court.json"] },
+  { "id": "galaxy", "title": "galaxy", "mode": "space", "rules": "galaxyRules", "players": [2, 4], "controls": "horizontal",
+    "files": ["games/galaxy.py", "public/games/galaxy/screen.js"] },
+  { "id": "signal-sprint", "title": "signal", "mode": "reaction", "rules": "signalRules", "players": [2, 4], "controls": "tap",
+    "files": ["games/signal_sprint.py", "public/games/signal-sprint/screen.js"] }
+]

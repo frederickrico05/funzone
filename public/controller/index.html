@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/arcade.css">
+  <script type="module" src="./controller.js"></script>
+  <title>Phone Controller · Funzone</title>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Main navigation" data-label="nav">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">✣</span> FUNZONE<span class="logo-dot">.</span></a>
+      <div class="nav-links"></div>
+    </nav>
+  </header>
+  <main class="phone-page">
+    <section id="join-panel" class="phone-panel" aria-labelledby="pair-title">
+      <p class="eyebrow" data-t="phone">Phone controller</p>
+      <h1 id="pair-title" data-t="join">Join a game</h1>
+      <p data-t="enter">Enter your six-digit player code from the shared screen.</p>
+      <form id="join-form">
+        <label for="code" data-t="playerCode">Player code</label>
+        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
+        <button id="join" class="button button-primary" type="submit"><span data-t="connect">Connect controller</span> <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="join-status" class="phone-status" role="status"></p>
+    </section>
+    <section id="controller" hidden aria-labelledby="player">
+      <div class="controller-heading">
+        <p class="eyebrow" id="current-game"></p>
+        <h1 id="player" tabindex="-1"></h1>
+        <p id="controller-status" class="phone-status" role="status"></p>
+      </div>
+      <div class="controls" >
+        <button class="control" type="button" data-direction="-1"><span aria-hidden="true"></span><b></b></button>
+        <button class="control" type="button" data-direction="1"><span aria-hidden="true"></span><b></b></button>
+        <button class="control tap-control" type="button" hidden data-t="tap">Tap</button>
+      </div>
+      <div class="controller-footer">
+        <p id="control-help"></p>
+        <button class="button button-small button-outline" id="leave" type="button" data-t="leave">Leave game</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

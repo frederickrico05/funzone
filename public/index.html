@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/arcade.css">
+  <script type="module" src="/portal.js"></script>
+  <title>Funzone Arcade</title>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Main navigation" data-label="nav">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">✣</span> FUNZONE<span class="logo-dot">.</span></a>
+      <div class="nav-links">
+        <a class="nav-current" href="#games" data-t="games">Games</a>
+        <a class="button button-small button-outline" href="/controller/"><span data-t="joinPhone">Join on phone</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="portal-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-t="tagline">The local multiplayer arcade</p>
+        <h1 id="portal-title"><span data-t="hero1">One screen.</span><br><em data-t="hero2">Game on.</em></h1>
+        <p class="intro" data-t="intro">Play retro arcade games together. Put the game on the big screen and use your phones as controllers.</p>
+        <a class="button button-primary" href="#games"><span data-t="browse">Browse games</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="cabinet" href="/games/retro-pingpong/" aria-label="Play Retro Ping Pong">
+        <div class="cabinet-bar"><span><i></i><i></i><i></i></span><span data-t="pong">RETRO PING PONG</span></div>
+        <div class="cabinet-screen"><canvas id="preview" width="800" height="440" aria-hidden="true"></canvas></div>
+        <div class="cabinet-footer" aria-hidden="true"><span>P1 <b>◆</b> P2</span><span>●</span></div>
+      </a>
+    </section>
+
+    <section id="games" class="library" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title" data-t="library">Game library</h2>
+        <span id="game-count" class="eyebrow muted"></span>
+      </div>
+      <div id="game-list" class="game-list"></div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" data-t="how">How to play</h2>
+      <ol>
+        <li><strong data-t="choose">Pick a game</strong><span data-t="chooseDetail">Open it on the screen everyone can see.</span></li>
+        <li><strong data-t="pair">Pair your phones</strong><span data-t="pairDetail">Join the same Wi-Fi, open the address on screen and enter your player code.</span></li>
+        <li><strong data-t="startMatch">Start the match</strong><span data-t="startDetail">Use your phone to control your player.</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>FUNZONE.</span><span data-t="tagline">Local multiplayer arcade</span></footer>
+</body>
+</html>

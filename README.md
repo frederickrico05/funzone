@@ -1,2 +1,40 @@
-# funzone
-A multiplayer gaming portal featuring retro-inspired arcade games, designed for two or more players. Players can join game sessions using their smartphones as wireless controllers, creating a seamless, interactive, and social gaming experience on a shared screen.
+# Funzone Arcade
+
+Funzone is a local multiplayer arcade with one big screen and a phone for each player. The portal, shared screen, and controllers are available in English, 简体中文, and Bahasa Indonesia.
+
+| Game | Players | Goal |
+| --- | --- | --- |
+| Retro Ping Pong | 2 | Return the ball and score seven points |
+| Galaxy | 2–4 | Catch stars, dodge rocks, and score eight points |
+| Signal Sprint | 2–4 | Tap at the start signal and win five rounds |
+
+## Run the arcade
+
+Install Python 3.11 or later, then run these commands in the project folder.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python server.py
+```
+
+On Windows, use `py -m venv .venv`, then run the last two commands with `.venv\Scripts\python.exe`. The default port is 3000. Use `server.py --port 3088` with the same Python command to choose a different port.
+
+1. Open `http://localhost:3000` on the shared screen and choose a game. For Galaxy and Signal Sprint, select the number of players before opening the room.
+2. Connect the phones to the same Wi-Fi. On each phone, open the full controller address shown on screen and enter the code for that player's seat.
+3. Select **Start match**. The shared screen can pause or resume any game. A disconnected controller pauses the match automatically. Rejoin using the same code, then resume from the shared screen.
+
+If a phone cannot reach Funzone, check that the computer's firewall allows the chosen port and that the Wi-Fi allows devices to communicate. If the host has multiple network interfaces, open the portal using its Wi-Fi IP address so that address appears first. Use a trusted network.
+
+## Tech stack and game files
+
+- Python and aiohttp serve the portal, run the game rules, and pair phones over WebSockets.
+- HTML, CSS, and browser JavaScript render the portal, Canvas games, and controller UI. Animations respect the device's reduced-motion setting.
+- Each game card has a **Game files** dropdown with read-only links to its available source files.
+- To add a game in your fork, give it a Python rules module under `games/`, a Canvas renderer under `public/games/`, and an entry in `public/catalog.json`. Register the rules in `server.py` and the renderer in `public/play.js`. Add the display strings in `public/language.js`.
+
+Run `.venv/bin/python -m unittest discover -s test -v` to test game rules, source file access, pairing, pause, and reconnect.
+
+## Repository contributions
+
+Fork `frederickrico05/funzone` and push changes to your own copy. The upstream owner manages releases and additions to the upstream catalog. Keep write access owner-only through GitHub **Settings → Collaborators & teams** and review **Deploy keys**, write-enabled GitHub Apps, and Actions workflow permissions. Forking a public repository is independent of upstream write access.

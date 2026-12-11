@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/arcade.css">
+  <script type="module" src="/play.js"></script>
+  <title>Funzone Arcade</title>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Main navigation" data-label="nav">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">✣</span> FUNZONE<span class="logo-dot">.</span></a>
+      <div class="nav-links"><a class="button button-small button-outline" href="/" data-t="back">Back to arcade</a></div>
+    </nav>
+  </header>
+  <main class="shell match-page">
+    <div class="match-heading">
+      <div>
+        <h1 id="game-title"></h1>
+        <p class="match-rules" id="game-rules"></p>
+      </div>
+      <button class="button button-outline" id="pause" type="button" data-t="pause" hidden>Pause match</button>
+    </div>
+    <div class="match-layout">
+      <section class="play-area" aria-label="Shared game screen" data-label="sharedScreen">
+        <div id="scores" class="game-scores" role="status"></div>
+        <p id="cue" class="visually-hidden" role="status"></p>
+        <div class="court">
+          <canvas id="court" width="800" height="440" aria-hidden="true"></canvas>
+          <div id="overlay" class="court-overlay">
+            <div class="match-message">
+              <p id="match-status" role="status"></p>
+              <button id="start" class="button button-primary" type="button" hidden></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside class="pairing" aria-labelledby="pairing-title">
+        <h2 id="pairing-title" data-t="pair">Pair your phones</h2>
+        <form id="setup" hidden>
+          <label for="player-count" data-t="playerCount">Number of players</label>
+          <select id="player-count" name="players"></select>
+          <button class="button button-primary" data-t="openRoom">Open room</button>
+        </form>
+        <div id="pairing-help" hidden>
+          <p data-t="pairing">Join the same Wi-Fi as this screen. Open this address in each phone’s browser and enter that player’s code.</p>
+          <div id="addresses"></div>
+          <div class="seats" id="seats"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
