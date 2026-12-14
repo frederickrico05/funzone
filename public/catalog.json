@@ -1,13 +1,17 @@
 [
-  {"id": "retro-pingpong", "title": "pong", "mode": "versus", "rules": "pongRules", "players": [2, 2], "controls": "vertical", "files": ["games/retro_pingpong.py", "public/games/retro-pingpong/court.js", "public/games/retro-pingpong/court.json"]},
-  {"id": "galaxy", "title": "galaxy", "mode": "space", "rules": "galaxyRules", "players": [2, 4], "controls": "horizontal", "files": ["games/galaxy.py", "public/games/galaxy/screen.js"]},
-  {"id": "signal-sprint", "title": "signal", "mode": "reaction", "rules": "signalRules", "players": [2, 4], "controls": "tap", "files": ["games/signal_sprint.py", "public/games/signal-sprint/screen.js"]},
-  {"id": "meteor-hop", "title": "meteorHop", "mode": "runner", "rules": "meteorHopRules", "players": [2, 4], "controls": "tap", "action": "jump", "renderer": "lanes", "files": ["games/meteor_hop.py", "public/games/lanes.js", "games/arcade_round.py"]},
-  {"id": "beat-circuit", "title": "beatCircuit", "mode": "rhythm", "rules": "beatCircuitRules", "players": [2, 4], "controls": "tap", "action": "beat", "renderer": "lanes", "files": ["games/beat_circuit.py", "public/games/lanes.js", "games/arcade_round.py"]},
-  {"id": "stack-shift", "title": "stackShift", "mode": "stacking", "rules": "stackShiftRules", "players": [2, 4], "controls": "tap", "action": "drop", "renderer": "lanes", "files": ["games/stack_shift.py", "public/games/lanes.js", "games/arcade_round.py"]},
-  {"id": "trail-clash", "title": "trailClash", "mode": "survival", "rules": "trailClashRules", "players": [2, 4], "controls": "grid", "renderer": "grid", "files": ["games/trail_clash.py", "public/games/grid.js", "games/grid.py", "games/arcade_round.py"]},
-  {"id": "tile-takeover", "title": "tileTakeover", "mode": "territory", "rules": "tileTakeoverRules", "players": [2, 4], "controls": "grid", "renderer": "grid", "files": ["games/tile_takeover.py", "public/games/grid.js", "games/grid.py", "games/arcade_round.py"]},
-  {"id": "gem-hunt", "title": "gemHunt", "mode": "collect", "rules": "gemHuntRules", "players": [2, 4], "controls": "grid", "renderer": "grid", "files": ["games/gem_hunt.py", "public/games/grid.js", "games/grid.py", "games/arcade_round.py"]},
-  {"id": "maze-relay", "title": "mazeRelay", "mode": "maze", "rules": "mazeRelayRules", "players": [2, 4], "controls": "grid", "renderer": "grid", "files": ["games/maze_relay.py", "public/games/grid.js", "games/grid.py", "games/arcade_round.py"]},
-  {"id": "bullseye", "title": "bullseye", "mode": "aiming", "rules": "bullseyeRules", "players": [2, 4], "controls": "aim", "action": "shoot", "renderer": "lanes", "files": ["games/bullseye.py", "public/games/lanes.js", "games/arcade_round.py"]}
+  {"id": "chess", "title": "chess", "rules": "chessRules", "mode": "strategy", "players": [2, 2], "controls": "board"},
+  {"id": "checkers", "title": "checkers", "rules": "checkersRules", "mode": "strategy", "players": [2, 2], "controls": "board"},
+  {"id": "reversi", "title": "reversi", "rules": "reversiRules", "mode": "strategy", "players": [2, 2], "controls": "board"},
+  {"id": "four-in-a-row", "title": "fourInARow", "rules": "fourInARowRules", "mode": "strategy", "players": [2, 2], "controls": "board"},
+  {"id": "retro-pingpong", "title": "pong", "mode": "versus", "rules": "pongRules", "players": [2, 2], "controls": "vertical"},
+  {"id": "galaxy", "title": "galaxy", "mode": "space", "rules": "galaxyRules", "players": [2, 4], "controls": "horizontal"},
+  {"id": "signal-sprint", "title": "signal", "mode": "reaction", "rules": "signalRules", "players": [2, 4], "controls": "tap"},
+  {"id": "meteor-hop", "title": "meteorHop", "mode": "runner", "rules": "meteorHopRules", "players": [2, 4], "controls": "tap", "action": "jump", "renderer": "lanes"},
+  {"id": "beat-circuit", "title": "beatCircuit", "mode": "rhythm", "rules": "beatCircuitRules", "players": [2, 4], "controls": "tap", "action": "beat", "renderer": "lanes"},
+  {"id": "stack-shift", "title": "stackShift", "mode": "stacking", "rules": "stackShiftRules", "players": [2, 4], "controls": "tap", "action": "drop", "renderer": "lanes"},
+  {"id": "trail-clash", "title": "trailClash", "mode": "survival", "rules": "trailClashRules", "players": [2, 4], "controls": "grid", "renderer": "grid"},
+  {"id": "tile-takeover", "title": "tileTakeover", "mode": "territory", "rules": "tileTakeoverRules", "players": [2, 4], "controls": "grid", "renderer": "grid"},
+  {"id": "gem-hunt", "title": "gemHunt", "mode": "collect", "rules": "gemHuntRules", "players": [2, 4], "controls": "grid", "renderer": "grid"},
+  {"id": "maze-relay", "title": "mazeRelay", "mode": "maze", "rules": "mazeRelayRules", "players": [2, 4], "controls": "grid", "renderer": "grid"},
+  {"id": "bullseye", "title": "bullseye", "mode": "aiming", "rules": "bullseyeRules", "players": [2, 4], "controls": "aim", "action": "shoot", "renderer": "lanes"}
 ]

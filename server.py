@@ -13,6 +13,10 @@ from aiohttp import WSMsgType, web
 
 from games.beat_circuit import Match as BeatCircuit
 from games.bullseye import Match as Bullseye
+from games.checkers import Match as Checkers
+from games.chess_game import Match as Chess
+from games.four_in_a_row import Match as FourInARow
+from games.reversi import Match as Reversi
 from games.meteor_hop import Match as MeteorHop
 from games.stack_shift import Match as StackShift
 from games.gem_hunt import Match as GemHunt
@@ -28,13 +32,11 @@ GAMES = {
     game["id"]: game for game in json.loads((PUBLIC / "catalog.json").read_text())
 }
 MATCHES = {
+    "chess": Chess, "checkers": Checkers, "reversi": Reversi, "four-in-a-row": FourInARow,
     "retro-pingpong": lambda players: Pong(), "galaxy": Galaxy, "signal-sprint": SignalSprint,
     "meteor-hop": MeteorHop, "beat-circuit": BeatCircuit, "stack-shift": StackShift,
     "bullseye": Bullseye, "trail-clash": TrailClash, "tile-takeover": TileTakeover, "gem-hunt": GemHunt, "maze-relay": MazeRelay,
 }
-ROOT = PUBLIC.parent
-
-
 
 def controller_urls(host, port):
     hostname = urlsplit(f"http://{host}").hostname
@@ -75,6 +77,7 @@ class Room:
     game: str
     match: object
     players: list[Seat] = field(default_factory=list)
+    board_stamp: tuple | None = None
 
     @property
     def ready(self):
@@ -92,6 +95,34 @@ def create_app():
     seats = {}
     connections = set()
 
+    async def send_board(room):
+        match = room.match
+        connected = tuple(player.controller is not None for player in room.players)
+        stamp = (match, match.phase, match.revision, connected)
+        pending = [player for player in room.players if player.controller is not None and player.last_status != stamp]
+        if room.board_stamp == stamp and not pending:
+            return
+        state = {
+            "type": "state", "phase": match.phase, "score": match.score,
+            "winner": match.winner, "connected": connected, **match.snapshot(),
+        }
+        if room.board_stamp != stamp and room.transport.get_write_buffer_size() < 32768:
+            try:
+                await room.host.send_json(state)
+                room.board_stamp = stamp
+            except ConnectionError:
+                pass
+        for player in pending:
+            controller = player.controller
+            if controller is None:
+                continue
+            try:
+                await controller.send_json({**state, "type": "board"})
+                if controller is player.controller:
+                    player.last_status = stamp
+            except ConnectionError:
+                continue
+
     async def tick():
         loop = asyncio.get_running_loop()
         last_tick = loop.time()
@@ -101,6 +132,9 @@ def create_app():
             dt = min(now - last_tick, 1 / 30)
             last_tick = now
             for room in tuple(rooms):
+                if GAMES[room.game]["controls"] == "board":
+                    await send_board(room)
+                    continue
                 match = room.match
                 match.step(
                     [seat.direction if now - seat.last_input < 0.5 else 0 for seat in room.players],
@@ -167,8 +201,12 @@ def create_app():
                     match = seat.room.match
                     if match.phase != "playing":
                         continue
-                    direction = command.get("direction")
                     controls = GAMES[seat.room.game]["controls"]
+                    if controls == "board":
+                        if action == "move":
+                            match.play(seat.number - 1, command.get("index"), command.get("revision"))
+                        continue
+                    direction = command.get("direction")
                     allowed = (-2, -1, 0, 1, 2) if controls == "grid" else (-1, 0, 1)
                     if action == "input" and type(direction) is int and direction in allowed:
                         seat.direction = direction
@@ -261,22 +299,12 @@ def create_app():
             return web.FileResponse(PUBLIC / "play.html")
         return web.FileResponse(PUBLIC / path.lstrip("/") / "index.html")
 
-    async def game_file(request):
-        game = GAMES.get(request.match_info["game"])
-        filename = request.match_info["filename"]
-        available = game["files"] if game else ()
-        for path in available:
-            if Path(path).name == filename:
-                return web.FileResponse(ROOT / path, headers={"Content-Type": "text/plain; charset=utf-8"})
-        raise web.HTTPNotFound()
-
     async def add_slash(request):
         raise web.HTTPPermanentRedirect(f"{request.path}/")
 
     app.cleanup_ctx.append(simulation)
     app.on_shutdown.append(close_connections)
     app.router.add_get("/arcade", arcade)
-    app.router.add_get("/game-files/{game}/{filename}", game_file)
     app.router.add_get("/", page)
     for route in ("/controller", *(f"/games/{game}" for game in GAMES)):
         app.router.add_get(route, add_slash)

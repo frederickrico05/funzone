@@ -10,11 +10,12 @@ const joinStatus = $('#join-status');
 const controller = $('#controller');
 const player = $('#player');
 const controllerStatus = $('#controller-status');
+const controlsPanel = $('.controls');
 const controls = [...document.querySelectorAll('[data-direction]')];
 const tap = $('.tap-control');
 const held = new Map();
 
-let socket, code, game, seat;
+let socket, code, game, seat, board, boardState;
 let joined = false;
 let retryUntil = 0;
 let retryTimer;
@@ -51,13 +52,29 @@ function paint() {
   $('#current-game').textContent = t(game.title);
   const notices = { paused: 'paused', waiting: 'waitHost', finished: 'matchFinished' };
   controllerStatus.textContent = t(liveMessage || notices[phase] || (locked ? 'locked' : 'connected'));
+  const isBoard = game.controls === 'board';
+  controlsPanel.hidden = isBoard;
+  $('#phone-board').hidden = !isBoard || !boardState;
+  if (isBoard) {
+    if (!liveMessage && boardState && phase === 'playing') {
+      const yourTurn = boardState.turn === seat - 1;
+      controllerStatus.textContent = t(yourTurn ? 'yourTurn' : 'otherTurn')
+        + (boardState.check ? ` · ${t('check')}` : '');
+    } else if (!liveMessage && boardState?.phase === 'finished') {
+      controllerStatus.textContent = boardState.winner == null ? t('draw')
+        : t('win', { player: t('player', { n: boardState.winner + 1 }) });
+    }
+    board?.(boardState, joined);
+    $('#control-help').textContent = t(game.rules);
+    return;
+  }
   const tapping = game.controls === 'tap';
   const aiming = game.controls === 'aim';
   const grid = game.controls === 'grid';
   const vertical = game.controls === 'vertical';
   const labels = vertical ? { '-1': ['▲', 'up'], 1: ['▼', 'down'] }
     : { '-2': ['▲', 'up'], '-1': ['◀', 'left'], 1: ['▶', 'right'], 2: ['▼', 'down'] };
-  $('.controls').dataset.layout = game.controls;
+  controlsPanel.dataset.layout = game.controls;
   for (const button of controls) {
     const value = Number(button.dataset.direction);
     button.hidden = tapping || (!grid && Math.abs(value) === 2);
@@ -92,7 +109,7 @@ function connect() {
   const connection = new WebSocket(`${scheme}://${location.host}/arcade`);
   socket = connection;
   connection.onopen = () => connection.send(JSON.stringify({ type: 'join', code }));
-  connection.onmessage = ({ data }) => {
+  connection.onmessage = async ({ data }) => {
     if (socket !== connection) return;
     const message = JSON.parse(data);
     if (message.type === 'error') {
@@ -108,11 +125,24 @@ function connect() {
       liveMessage = '';
       seat = message.player;
       game = catalog.find(({ id }) => id === message.game);
+      board = undefined;
+      boardState = undefined;
       controller.className = `color-${seat - 1}`;
       joinPanel.hidden = true;
       controller.hidden = false;
       paint();
       if (firstJoin) player.focus();
+    }
+    if (message.type === 'board') {
+      boardState = message;
+      phase = message.phase;
+      if (!board) {
+        const { createBoard } = await import('../games/board.js');
+        if (socket !== connection) return;
+        board ??= createBoard($('#phone-board'), game.id, seat - 1,
+          (index, revision) => send({ type: 'move', index, revision }));
+      }
+      paint();
     }
     if (message.type === 'phase') {
       if (phase !== message.phase) releaseAll();
@@ -180,7 +210,7 @@ for (const button of controls) {
 window.addEventListener('pointerup', ({ pointerId }) => release(pointerId), true);
 window.addEventListener('pointercancel', ({ pointerId }) => release(pointerId), true);
 window.addEventListener('keydown', (event) => {
-  if (!joined || phase !== 'playing' || game.controls === 'tap' || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!joined || phase !== 'playing' || ['tap', 'board'].includes(game.controls) || event.altKey || event.ctrlKey || event.metaKey) return;
   if (!(event.target instanceof Element)) return;
   if (event.target.closest('summary, input, select, a') || event.target.closest('button:not([data-direction])')) return;
   if (game.controls === 'aim' && event.code === 'Space' && !controls.includes(event.target)) {

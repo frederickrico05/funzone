@@ -4,6 +4,10 @@ Funzone is a local multiplayer arcade with one big screen and a phone for each p
 
 | Game | Players | Goal |
 | --- | --- | --- |
+| Chess | 2 | Checkmate the other king |
+| Checkers | 2 | Capture the other pieces or block their moves |
+| Reversi | 2 | Finish with the most discs |
+| Four in a Row | 2 | Connect four discs in any direction |
 | Retro Ping Pong | 2 | Return the ball and score seven points |
 | Galaxy | 2–4 | Catch stars, dodge rocks, and score eight points |
 | Signal Sprint | 2–4 | Tap at the start signal and win five rounds |
@@ -34,14 +38,18 @@ On Windows, use `py -m venv .venv`, then run the last two commands with `.venv\S
 
 If a phone cannot reach Funzone, check that the computer's firewall allows the chosen port and that the Wi-Fi allows devices to communicate. If the host has multiple network interfaces, open the portal using its Wi-Fi IP address so that address appears first. Use a trusted network.
 
-## Tech stack and game files
+## Board games
+
+Play moves directly on your phone. Chess supports castling, en passant, and choice of promotion. Threefold repetition and the fifty-move rule end the match automatically. Checkers uses English draughts rules, including mandatory jumps and continuing captures with the same piece. Reversi passes the turn automatically if that player has no legal move.
+
+## Tech stack
 
 - Python and aiohttp serve the portal, run the game rules, and pair phones over WebSockets.
 - HTML, CSS, and browser JavaScript render the portal, Canvas games, and controller UI. Animations respect the device's reduced-motion setting.
-- Each game card has a **Game files** dropdown with read-only links to its available source files.
+- [Chessnut](https://github.com/cgearhart/Chessnut) validates chess moves on the server.
 - To add a game in your fork, give it a Python rules module under `games/`, a Canvas renderer under `public/games/`, and an entry in `public/catalog.json`. Register the rules in `server.py` and use a shared lane or grid renderer, or register a custom renderer in `public/play.js`. Add the display strings in `public/language.js`.
 
-Run `.venv/bin/python -m unittest discover -s test -v` to test game rules, source file access, pairing, pause, and reconnect.
+Run `.venv/bin/python -m unittest discover -s test -v` to test game rules, pairing, pause, and reconnect.
 
 ## Repository contributions
 

@@ -1,5 +1,30 @@
 const languages = { en: 'English', 'zh-CN': '简体中文', id: 'Bahasa Indonesia' };
 const strings = {
+  strategy: ['Board strategy', '棋盘策略', 'Strategi papan'],
+  chess: ['Chess', '国际象棋', 'Catur'],
+  chessRules: ['Move your pieces and checkmate the other king.', '移动棋子，将死对方的王。', 'Gerakkan bidak dan skakmat raja lawan.'],
+  checkers: ['Checkers', '跳棋', 'Dam'],
+  checkersRules: ['Jump to capture. Take all the other pieces or leave your opponent with no move.', '跳过并吃掉对方棋子。吃光对方棋子或使对方无棋可走。', 'Lompat untuk menangkap. Ambil semua keping lawan atau cegah lawan bergerak.'],
+  reversi: ['Reversi', '黑白棋', 'Reversi'],
+  reversiRules: ['Trap opposing discs between yours to flip them. Finish with the most discs.', '用己方棋子夹住并翻转对方棋子。结束时棋子最多者获胜。', 'Apit keping lawan untuk membaliknya. Akhiri permainan dengan keping terbanyak.'],
+  fourInARow: ['Four in a Row', '四子连线', 'Empat Sejajar'],
+  fourInARowRules: ['Tap any square in a column to drop a disc. Connect four across, down, or diagonally.', '点击一列中的任意格子落子。横、竖或斜向连成四子即可获胜。', 'Ketuk petak di kolom untuk menjatuhkan keping. Hubungkan empat secara mendatar, tegak, atau diagonal.'],
+  board: ['Game board', '棋盘', 'Papan permainan'],
+  turn: ['{player} to move', '轮到{player}', 'Giliran {player}'],
+  yourTurn: ['Your turn', '轮到你了', 'Giliranmu'],
+  otherTurn: ['Opponent’s turn', '轮到对方', 'Giliran lawan'],
+  check: ['Check', '将军', 'Skak'],
+  promote: ['Promote pawn to', '选择升变棋子', 'Promosikan pion menjadi'],
+  emptySquare: ['Empty', '空格', 'Kosong'],
+  king: ['King', '王', 'Raja'],
+  queen: ['Queen', '后', 'Ratu'],
+  rook: ['Rook', '车', 'Benteng'],
+  bishop: ['Bishop', '象', 'Gajah'],
+  knight: ['Knight', '马', 'Kuda'],
+  pawn: ['Pawn', '兵', 'Pion'],
+  checker: ['Checker', '棋子', 'Keping dam'],
+  disc: ['Disc', '棋子', 'Keping'],
+
   aiming: ['Target arcade', '瞄准街机', 'Arkade sasaran'],
   shoot: ['Shoot', '发射', 'Tembak'],
   bullseye: ['Bullseye', '靶心', 'Tepat Sasaran'],
@@ -61,7 +86,6 @@ const strings = {
   pongRules: ['Move your paddle and return the ball. First to seven wins.', '移动球拍并回击来球，先得七分获胜。', 'Gerakkan pemukul dan kembalikan bola. Raih tujuh poin untuk menang.'],
   galaxyRules: ['Catch stars and dodge rocks. First to eight points wins.', '收集星星并躲避陨石，先得八分获胜。', 'Tangkap bintang dan hindari batu. Raih delapan poin untuk menang.'],
   signalRules: ['Tap as soon as you see GO. Tapping early locks you out for that round. First to five wins.', '看到“行动！”就点击。抢按会失去本轮资格。先得五分获胜。', 'Ketuk saat muncul AYO! Jika terlalu cepat, kamu gugur di ronde itu. Raih lima poin untuk menang.'],
-  gameFiles: ['Game files', '游戏文件', 'File game'],
   play: ['Play', '开始', 'Main'],
   playGame: ['Play {game}', '开始{game}', 'Main {game}'],
   players: ['{n} players', '{n} 名玩家', '{n} pemain'],
@@ -138,7 +162,7 @@ function updateLanguage() {
 
 const picker = document.createElement('details');
 picker.className = 'language-picker';
-picker.innerHTML = '<summary class="button button-small button-outline"><span id="locale"></span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="language-options"></div>';
+picker.innerHTML = '<summary class="button button-small button-outline"><span id="locale"></span><span class="chevron" aria-hidden="true"></span></summary><div class="language-options"></div>';
 document.querySelector('.nav-links').append(picker);
 for (const [code, name] of Object.entries(languages)) {
   const button = document.createElement('button');

@@ -12,9 +12,12 @@ const sharedRenderers = {
   lanes: () => import('./games/lanes.js').then(({ drawLanes }) => drawLanes.bind(null, id)),
   grid: () => import('./games/grid.js').then(({ drawGrid }) => drawGrid.bind(null, id)),
 };
-const draw = await (sharedRenderers[game.renderer] ?? renderer[id])();
+const isBoard = game.controls === 'board';
+const draw = isBoard ? null : await (sharedRenderers[game.renderer] ?? renderer[id])();
 const select = (selector) => document.querySelector(selector);
 const court = select('#court');
+const board = isBoard ? (await import('./games/board.js')).createBoard(select('#shared-board'), id) : null;
+court.hidden = isBoard;
 const scores = select('#scores');
 const cue = select('#cue');
 const overlay = select('#overlay');
@@ -69,13 +72,18 @@ function render() {
   text(start, t(phase === 'paused' ? 'resume' : phase === 'finished' ? 'rematch' : 'startMatch'));
   const nextScore = state.score.map((n, index) => t('scoreLine', { player: t('player', { n: index + 1 }), n })).join(' ');
   const clock = state.seconds == null ? '' : ` · ${t('secondsLeft', { n: Math.ceil(state.seconds) })}`;
-  text(scores, nextScore);
+  if (isBoard) {
+    const turnText = phase === 'finished' ? '' : t('turn', { player: t('player', { n: state.turn + 1 }) });
+    const check = state.check && phase === 'playing' ? ` · ${t('check')}` : '';
+    text(scores, id === 'reversi' ? [turnText, nextScore].filter(Boolean).join(' · ') : turnText + check);
+  } else text(scores, nextScore);
   text(select('#match-clock'), clock);
   const signalText = signal === 'roundEnd' && roundWinner != null
     ? t('scored', { player: t('player', { n: roundWinner + 1 }) })
     : t(signal ?? '');
   text(cue, phase === 'playing' ? signalText : '');
-  draw(court, state, signalText);
+  if (board) board(state);
+  else draw(court, state, signalText);
 }
 
 function send(type) {

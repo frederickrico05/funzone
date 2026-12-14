@@ -81,10 +81,9 @@ class RoomTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(response.status, 200)
 
             async with client.get("/game-files/galaxy/galaxy.py") as response:
-                self.assertEqual(response.content_type, "text/plain")
-                self.assertIn("class Match", await response.text())
-            async with client.get("/game-files/galaxy/server.py") as response:
                 self.assertEqual(response.status, 404)
+            async with client.get("/catalog.json") as response:
+                self.assertTrue(all("files" not in game for game in await response.json()))
 
             async with (
                 client.ws_connect("/arcade", headers=headers) as host,

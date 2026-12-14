@@ -14,14 +14,7 @@ for (const game of games) {
       <div><h3></h3><p class="game-mode"></p></div>
       <a class="button button-small button-primary" href="/games/${game.id}/"><span class="play-text"></span> <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="game-rules"></p>
-    <details class="game-files">
-      <summary><span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-      <ul>${game.files.map((path) => {
-        const file = path.split('/').at(-1);
-        return `<li><a href="/game-files/${game.id}/${encodeURIComponent(file)}">${file}</a></li>`;
-      }).join('')}</ul>
-    </details>`;
+    <p class="game-rules"></p>`;
   const update = () => {
     const [min, max] = game.players;
     const title = t(game.title);
@@ -29,7 +22,6 @@ for (const game of games) {
     card.querySelector('.game-mode').textContent = `${t('players', { n: min === max ? min : `${min}–${max}` })} · ${t(game.mode)}`;
     card.querySelector('.game-rules').textContent = t(game.rules);
     card.querySelector('.play-text').textContent = t('play');
-    card.querySelector('.game-files summary span').textContent = t('gameFiles');
     card.querySelector('.button').setAttribute('aria-label', t('playGame', { game: title }));
   };
   window.addEventListener('funzone-language', update);
