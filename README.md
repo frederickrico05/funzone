@@ -1,5 +1,7 @@
 # Funzone Arcade
 
+https://funzone.fredrico.dev
+
 Funzone is a local multiplayer arcade with one big screen and a phone for each player. The portal, shared screen, and controllers are available in English, 简体中文, and Bahasa Indonesia.
 
 | Game | Players | Goal |
